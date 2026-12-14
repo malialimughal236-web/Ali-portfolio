@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali | App Developer, Web Developer, Video Editor, Graphic Designer</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+        html { scroll-behavior:smooth; }
+        body { background:#070714; color:#fff; overflow-x:hidden; }
+        a { text-decoration:none; color:#fff; }
+
+        .bg { position:fixed; inset:0; z-index:-2; background:
+                radial-gradient(circle at 15% 20%, rgba(236,72,153,.45), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(6,182,212,.40), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(124,58,237,.50), transparent 45%),
+                #070714; animation:bgmove 12s ease-in-out infinite alternate; }
+        @keyframes bgmove { from { filter:hue-rotate(0deg); } to { filter:hue-rotate(25deg); } }
+        .grid { position:fixed; inset:0; z-index:-1; opacity:.25;
+            background-image:linear-gradient(rgba(167,139,250,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.35) 1px, transparent 1px);
+            background-size:55px 55px; transform:perspective(600px) rotateX(55deg) scale(1.6); transform-origin:bottom; }
+        #glow { position:fixed; width:350px; height:350px; border-radius:50%; pointer-events:none; z-index:0;
+            background:radial-gradient(circle, rgba(236,72,153,.25), transparent 65%); transform:translate(-50%,-50%); }
+
+        nav { display:flex; justify-content:space-between; align-items:center; padding:18px 7%; position:sticky; top:0; z-index:100;
+            background:rgba(10,10,25,.65); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.08); }
+        .logo { font-size:30px; font-weight:800; }
+        .logo span { background:linear-gradient(90deg,#ec4899,#7c3aed,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        nav ul { display:flex; gap:28px; list-style:none; }
+        nav ul a { color:#ddd; }
+        nav ul a:hover { color:#ec4899; }
+        .hire { background:linear-gradient(90deg,#ec4899,#7c3aed); padding:11px 26px; border-radius:50px; font-weight:bold; box-shadow:0 0 25px rgba(236,72,153,.55); }
+
+        .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:80px 7% 60px; position:relative; z-index:1; }
+        .badge { display:inline-block; padding:8px 18px; border-radius:50px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#f9a8d4; font-size:14px; }
+        .hero h1 { font-size:92px; line-height:1; margin:18px 0 5px; letter-spacing:2px;
+            background:linear-gradient(90deg,#ec4899,#a855f7,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            filter:drop-shadow(0 0 22px rgba(168,85,247,.45)); }
+        .typing { font-size:30px; font-weight:bold; min-height:42px; }
+        .typing span { color:#22d3ee; }
+        .cursor { animation:blink .7s infinite; color:#ec4899; }
+        @keyframes blink { 50% { opacity:0; } }
+        .hero p { color:#c9c9dd; font-size:18px; line-height:1.75; margin:18px 0 30px; max-width:560px; }
+        .btn { display:inline-block; padding:15px 30px; border-radius:50px; font-weight:bold; margin:5px 8px 5px 0; transition:.3s; }
+        .btn:hover { transform:translateY(-4px) scale(1.03); }
+        .btn-main { background:linear-gradient(90deg,#ec4899,#7c3aed,#06b6d4); box-shadow:0 0 30px rgba(124,58,237,.6); }
+        .btn-glass { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(10px); }
+        .btn-fb { background:#1877f2; box-shadow:0 0 25px rgba(24,119,242,.5); }
+
+        .stats { display:flex; gap:16px; margin-top:35px; flex-wrap:wrap; }
+        .stat { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(12px); padding:18px 24px; border-radius:18px; text-align:center; }
+        .stat b { font-size:26px; display:block; background:linear-gradient(90deg,#ec4899,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .stat small { color:#aaa; }
+
+        .visual { position:relative; min-height:520px; }
+        .phone { width:250px; height:500px; margin:auto; border-radius:42px; padding:12px; background:#111; border:2px solid rgba(255,255,255,.25);
+            box-shadow:0 30px 80px rgba(124,58,237,.55); animation:float 4s ease-in-out infinite; }
+        .phone img { width:100%; height:100%; object-fit:cover; border-radius:32px; background:#1e1e3f; }
+        @keyframes float { 50% { transform:translateY(-18px) rotate(-1deg); } }
+        .float-card { position:absolute; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(14px);
+            border-radius:18px; padding:16px 20px; box-shadow:0 20px 50px rgba(0,0,0,.4); animation:float 5s ease-in-out infinite; }
+        .fc1 { top:30px; left:0; } .fc2 { bottom:70px; right:0; animation-delay:1s; } .fc3 { bottom:0; left:20px; animation-delay:2s; }
+        .float-card b { display:block; font-size:16px; } .float-card small { color:#bbb; }
+        .timeline { display:flex; gap:5px; margin-top:10px; }
+        .timeline i { height:14px; border-radius:4px; display:block; }
+        .timeline i:nth-child(1){ width:55px; background:#ec4899; } .timeline i:nth-child(2){ width:35px; background:#7c3aed; }
+        .timeline i:nth-child(3){ width:70px; background:#06b6d4; } .timeline i:nth-child(4){ width:28px; background:#f59e0b; }
+
+        .marquee { overflow:hidden; border-top:1px solid rgba(255,255,255,.12); border-bottom:1px solid rgba(255,255,255,.12);
+            background:rgba(255,255,255,.05); padding:16px 0; white-space:nowrap; }
+        .marquee div { display:inline-block; animation:scroll 18s linear infinite; font-weight:bold; letter-spacing:2px; }
+        .marquee span { margin:0 25px; color:#f9a8d4; }
+        @keyframes scroll { to { transform:translateX(-50%); } }
+
+        section { padding:85px 7%; position:relative; z-index:1; }
+        .title { text-align:center; font-size:42px; }
+        .title span { background:linear-gradient(90deg,#ec4899,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { text-align:center; color:#aaa; margin:12px 0 50px; }
+        .reveal { opacity:0; transform:translateY(45px); transition:.8s; }
+        .reveal.show { opacity:1; transform:none; }
+
+        .services, .work { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+        .card, .project { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); backdrop-filter:blur(14px); border-radius:24px; transition:.35s; }
+        .card { padding:36px 26px; }
+        .card:hover, .project:hover { transform:translateY(-10px); border-color:#ec4899; box-shadow:0 25px 60px rgba(236,72,153,.28); }
+        .icon { font-size:48px; margin-bottom:18px; }
+        .card h3, .project h3 { font-size:22px; margin-bottom:12px; }
+        .card p, .project p { color:#b9b9cc; line-height:1.7; font-size:15px; }
+        .project { overflow:hidden; }
+        .project img { width:100%; height:210px; object-fit:cover; background:#1e1e3f; }
+        .project div { padding:24px; }
+        .tag { display:inline-block; background:linear-gradient(90deg,#ec4899,#7c3aed); padding:6px 15px; border-radius:50px; font-size:13px; margin-bottom:13px; }
+
+        .skills { max-width:760px; margin:auto; }
+        .skill { margin-bottom:26px; }
+        .skill label { display:flex; justify-content:space-between; margin-bottom:9px; font-weight:bold; }
+        .bar { height:13px; background:rgba(255,255,255,.1); border-radius:50px; overflow:hidden; }
+        .fill { height:100%; width:0; border-radius:50px; background:linear-gradient(90deg,#ec4899,#7c3aed,#06b6d4); transition:width 1.4s ease; box-shadow:0 0 18px rgba(168,85,247,.7); }
+
+        .contact { text-align:center; }
+        .contact-box { max-width:850px; margin:auto; padding:55px 30px; border-radius:30px; background:rgba(255,255,255,.06);
+            border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(16px); box-shadow:0 30px 80px rgba(124,58,237,.3); }
+        .contact p { color:#c9c9dd; font-size:18px; margin:15px 0 30px; line-height:1.7; }
+        footer { text-align:center; padding:32px; color:#888; border-top:1px solid rgba(255,255,255,.1); position:relative; z-index:1; }
+        footer a { color:#f9a8d4; margin:0 10px; }
+
+        @media (max-width:850px) {
+            nav ul { display:none; }
+            .hero { grid-template-columns:1fr; text-align:center; padding-top:55px; }
+            .hero h1 { font-size:68px; } .hero p { margin-left:auto; margin-right:auto; }
+            .stats { justify-content:center; } .visual { min-height:540px; }
+            .fc1 { left:0; } .fc2 { right:0; }
+            .title { font-size:32px; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div><div id="glow"></div>
+
+<nav>
+    <div class="logo">ALI<span>.</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">My Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="hire" href="https://www.tiktok.com/@alheer11" target="_blank">Hire Me</a>
+</nav>
+
+<div class="hero" id="home">
+    <div>
+        <span class="badge">● Available for New Projects</span>
+        <h1>ALI</h1>
+        <div class="typing">I am a <span id="typed"></span><span class="cursor">|</span></div>
+        <p>I help shops, restaurants and small businesses grow online with mobile apps, modern websites, scroll stopping videos and clean graphic design. One person, four services, full attention to your project.</p>
+        <a class="btn btn-main" href="https://www.tiktok.com/@alheer11" target="_blank">Order on TikTok</a>
+        <a class="btn btn-glass" href="#work">See My Work</a>
+        <div class="stats">
+            <div class="stat"><b>4</b><small>Services</small></div>
+            <div class="stat"><b>Fast</b><small>Reply</small></div>
+            <div class="stat"><b>100%</b><small>Focus on Your Work</small></div>
+        </div>
+    </div>
+
+    <div class="visual">
+        <div class="phone"><img src="pic1.jpg" alt="Ali"></div>
+        <div class="float-card fc1"><b>📱 App Development</b><small>Shop and Restaurant Apps</small></div>
+        <div class="float-card fc2"><b>🎬 Video Editing</b><small>Reels with Captions</small>
+            <div class="timeline"><i></i><i></i><i></i><i></i></div></div>
+        <div class="float-card fc3"><b>🎨 Logo Design</b><small>Clean and Professional</small></div>
+    </div>
+</div>
+
+<div class="marquee"><div>
+    <span>APP DEVELOPMENT ✦</span><span>WEB DEVELOPMENT ✦</span><span>VIDEO EDITING ✦</span><span>GRAPHIC DESIGNING ✦</span><span>LOGO DESIGN ✦</span><span>TIKTOK REELS ✦</span>
+    <span>APP DEVELOPMENT ✦</span><span>WEB DEVELOPMENT ✦</span><span>VIDEO EDITING ✦</span><span>GRAPHIC DESIGNING ✦</span><span>LOGO DESIGN ✦</span><span>TIKTOK REELS ✦</span>
+</div></div>
+
+<section id="services">
+    <h2 class="title reveal">My <span>Services</span></h2>
+    <p class="subtitle reveal">Everything your business needs to grow online, in one place</p>
+    <div class="services">
+        <div class="card reveal"><div class="icon">📱</div><h3>App Development</h3><p>Android apps for shops and restaurants with products, prices and an easy order system for your customers.</p></div>
+        <div class="card reveal"><div class="icon">💻</div><h3>Web Development</h3><p>Fast and modern websites that look perfect on mobile, tablet and computer, and make your business look professional.</p></div>
+        <div class="card reveal"><div class="icon">🎬</div><h3>Video Editing</h3><p>TikTok reels and product videos with captions, effects and music that stop the scroll and bring customers.</p></div>
+        <div class="card reveal"><div class="icon">🎨</div><h3>Graphic Designing</h3><p>Logos, social media posts and banners with clean colors that people remember.</p></div>
+    </div>
+</section>
+
+<section id="work">
+    <h2 class="title reveal">My <span>Work</span></h2>
+    <p class="subtitle reveal">A look at the kind of work I create</p>
+    <div class="work">
+        <div class="project reveal"><img src="pic2.jpg" alt="App Project"><div><span class="tag">App Development</span><h3>Shop Order App</h3><p>A mobile app for a shop with a products list, prices and a simple order system.</p></div></div>
+        <div class="project reveal"><img src="pic3.jpg" alt="Website Project"><div><span class="tag">Web Development</span><h3>Business Website</h3><p>A modern website with services, photos and a direct message button for customers.</p></div></div>
+        <div class="project reveal"><img src="pic4.jpg" alt="Video Editing Project"><div><span class="tag">Video Editing</span><h3>TikTok Product Reels</h3><p>Product videos with captions and effects, made for TikTok and social media.</p></div></div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="title reveal">My <span>Skills</span></h2>
+    <p class="subtitle reveal">The tools and skills I work with every day</p>
+    <div class="skills reveal">
+        <div class="skill"><label>Video Editing <span>90%</span></label><div class="bar"><div class="fill" data-w="90"></div></div></div>
+        <div class="skill"><label>Graphic Designing <span>85%</span></label><div class="bar"><div class="fill" data-w="85"></div></div></div>
+        <div class="skill"><label>Web Development <span>80%</span></label><div class="bar"><div class="fill" data-w="80"></div></div></div>
+        <div class="skill"><label>App Development <span>75%</span></label><div class="bar"><div class="fill" data-w="75"></div></div></div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="contact-box reveal">
+        <h2 class="title">Let's Work <span>Together</span></h2>
+        <p>Have a project in mind? Message me on any of these accounts and place your order. I reply fast.</p>
+        <a class="btn btn-main" href="https://www.tiktok.com/@alheer11" target="_blank">TikTok Work: @alheer11</a>
+        <a class="btn btn-glass" href="https://www.tiktok.com/@alipritar" target="_blank">TikTok Personal: @alipritar</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1Kfp8fXr3u/" target="_blank">Facebook</a>
+    </div>
+</section>
+
+<footer>
+    <p><a href="https://www.tiktok.com/@alheer11" target="_blank">TikTok Work</a>
+        <a href="https://www.tiktok.com/@alipritar" target="_blank">TikTok Personal</a>
+        <a href="https://www.facebook.com/share/1Kfp8fXr3u/" target="_blank">Facebook</a></p><br>
+    <p>© 2026 Ali. All rights reserved.</p>
+</footer>
+
+<script>
+    const words = ["App Developer", "Web Developer", "Video Editor", "Graphic Designer"];
+    let w = 0, c = 0, del = false;
+    const el = document.getElementById("typed");
+    function type() {
+        const word = words[w];
+        el.textContent = word.slice(0, c);
+        if (!del && c < word.length) { c++; setTimeout(type, 85); }
+        else if (!del) { del = true; setTimeout(type, 1400); }
+        else if (c > 0) { c--; setTimeout(type, 40); }
+        else { del = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+    }
+    type();
+
+    const glow = document.getElementById("glow");
+    document.addEventListener("mousemove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add("show");
+                e.target.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(x => obs.observe(x));
+</script>
+</body>
+</html>
